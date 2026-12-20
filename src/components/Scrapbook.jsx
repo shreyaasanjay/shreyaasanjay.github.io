@@ -1,33 +1,29 @@
 ﻿import ProfileHeadshot from '../assets/profile-headshot.png'
 
-import { useEffect, useRef } from 'react'
+import { useEffect, useState } from 'react'
 import BonassarLabPlot from '../assets/bonassar-lab-plot.png'
 import SoftwarePortfolioPreview from '../assets/software-portfolio-preview.png'
 
-function Scrapbook({ experiences, projects, research, skillGroups, onProjectOpen, activePage }) {
-  const homeRef = useRef(null)
+function Scrapbook({ experiences, projects, research, skillGroups, onProjectOpen, onExperienceOpen, activePage }) {
+  const [introVisible, setIntroVisible] = useState(false)
+  const orderedExperiences = [...experiences].sort((first, second) => {
+    const order = {
+      CerviCheck: 0,
+      'Center for Smart StreetScapes, Rutgers WINLAB': 1,
+      'Cornell Electric Vehicles': 2,
+    }
+
+    return order[first.company] - order[second.company]
+  })
 
   useEffect(() => {
-    const home = homeRef.current
-    if (!home) return undefined
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          home.classList.add('is-visible')
-          observer.disconnect()
-        }
-      },
-      { threshold: 0.25 },
-    )
-
-    observer.observe(home)
-    return () => observer.disconnect()
+    const frame = window.requestAnimationFrame(() => setIntroVisible(true))
+    return () => window.cancelAnimationFrame(frame)
   }, [])
 
   return (
     <article className={`scrapbook scrapbook--${activePage}`} aria-label="Shreyaa’s portfolio scrapbook">
-      <section ref={homeRef} className="scrapbook-intro scrapbook-intro--reveal" id="home">
+      <section className={`scrapbook-intro scrapbook-intro--reveal${introVisible ? ' is-visible' : ''}`} id="home">
         <div className="scrapbook-intro__copy">
           <p className="scrapbook-kicker"></p>
           <h3>About Me</h3>
@@ -64,13 +60,14 @@ function Scrapbook({ experiences, projects, research, skillGroups, onProjectOpen
           </header>
 
           <div className="experience-timeline">
-            {experiences.map((experience, index) => (
+            {orderedExperiences.map((experience, index) => (
               <article className="experience-note" key={experience.company}>
                 <span className="experience-note__number">0{index + 1}</span>
                 <p className="experience-note__date">{experience.date}</p>
                 <h3>{experience.company}</h3>
                 <p className="experience-note__role whitespace-pre-line">{experience.role}</p>
-                <p>{experience.description}</p>
+                <p>{experience.summary}</p>
+                <button className="experience-note__more" type="button" onClick={() => onExperienceOpen(experience)}>Learn more</button>
               </article>
             ))}
           </div>

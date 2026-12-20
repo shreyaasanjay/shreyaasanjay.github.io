@@ -1,31 +1,41 @@
 ﻿export const experiences = [
   {
     company: 'Cornell Electric Vehicles',
-    role: 'Telemetry Subteam Engineer',
+    role: 'Software Engineer',
     date: 'November 2025-Present' ,
-   description: `\u2022 Built dashboards to visualize 10+ live sensor streams for vehicle diagnostics.
-\u2022 Architected a ROS2 telemetry system over Starlink + Tailscale VPN, configuring FastDDS data transport to achieve 30 ms latency reading from a shared memory buffer and writing to a live subscriber database.
-\u2022 Designed and built the team's first self-sustainable telemetry system, earning the Shell Eco-marathon Award.`,
+    summary: 'I build reliable telemetry systems for Cornell Electric Vehicles, from live sensor streaming to remote networking. My work helps race engineers make faster, data-informed decisions.',
+    images: [],
+   description: `\u2022 Architected a ROS2 telemetry pipeline over Starlink and Tailscale VPN, achieving 200 Hz sensor streaming and <30 ms end-to-end latency from shared-memory buffers to a live dashboard, informing decisions for 15+ race engineers. Ported entire system over to Zenoh to account for autonomous algorithms and reduce overhead.
+\u2022 Led development of low-power cellular system with SIM7600 LTE modems, QMI, and Linux kernel networking, cutting vehicle power draw by 25% and streaming data at 50 Hz while maintaining remote IP connectivity.
+\u2022 Team won the $3000 Data and Telemetry first place award at 2026 Shell-Eco Marathon Americas `,
   },
 
 
 //to get a 95% accuracy
   {
-    company: 'Center for Smart StreetScapes, WINLAB',
-    role: 'Machine Learning Intern',
+    company: 'Center for Smart StreetScapes, Rutgers WINLAB',
+    role: 'Software Engineering Intern',
     date: 'May 2026-August 2026',
-    description: `\u2022 Designed multi-agentic system answering live questions from a 4-camera smart space
-    \u2022 Incorporated agent guardrails, a runtime monitor tracking agent communication channels and a thorough grounding eval system  
-    \u2022 Implemented a PlusCal/TLA+ and TLC protocol to recursively fine tune topology`
-  },
-  {
+    summary: 'I built infrastructure for a multi-agent system that answers questions about a live four-camera smart space. The work focused on reliable orchestration, secure execution, and fast responses.',
+    images: [],
+    description: `\u2022 Built multi-agent system to answer natural-language questions about a live 4-camera smart space
+    \u2022 Designed core harness infrastructure for LLM agents to autonomously plan workflows, generate and execute code, and orchestrate tool calls across camera data, reaching 87.8% accuracy on 150+ automated test queries
+    \u2022 Built secure Docker sandbox to execute agent generated code and an intent-classification cache to reuse template agent workflows before deploying the agents, reducing end-to-end runtime from 20 minutes to 20 to 30 seconds ,`},
+  
+
+ {
     company: 'CerviCheck',
     role: 'Software Engineer',
     date: 'April 2026 - Present',
-    description: `\u2022 Core software member of startup diagnosing pre-term birth from cervix deformation
-    \u2022 Implemented live pressure plotting from an STM32 and pressure sensor 
-    \u2022 Redesigned GUI for clinician use`,
+    summary: 'I help develop clinician-friendly software for a non-invasive device that predicts pre-term birth. My work connects pressure sensing, real-time analysis, and a clearer interface for care teams.',
+    images: [],
+    description: `\u2022 Core software member of startup building a device to diagnose pre-term birth using an non-invasive pressure probe.
+    \u2022 Extended a Python control GUI to automate pressure sweeps up to -20 kPa, integrating impedance-based contact detection to quantify cervical-tissue stress and strain, deformation, and effective modulus for pre-term birth prediction
+    \u2022 Redesigned GUI for clinician use and collaborate with local Ithaca clinicians. Team was selected for the e-Lab Startup Accelerator`,
   },
+
+  
+ 
 ]
 
 export const projects = [
@@ -124,9 +134,10 @@ export const research = [
   },
 ]
 export const skillGroups = [
-  { label: 'Languages', items: ['Python', 'Java', 'JavaScript', 'HTML/CSS', 'Swift'] },
-  { label: 'Frameworks', items: ['ROS2','FastAPI', 'React', 'Vite', 'Express.js', 'PyTorch'] },
-  { label: 'Tools', items: ['Git', 'GitHub', 'Docker', 'Tailscale', 'Starlink', 'SolidWorks'] },
+  { label: 'Languages', items: ['Python', 'C++', 'C', 'JavaScript/TypeScript', 'Rust', 'Ocaml'] },
+  { label: 'Libraries', items: ['React', 'React Native', 'Expo', 'Express', 'FastAPI', 'NumPy', 'SciPy', 'ROS2', 'Zenoh'] },
+  { label: 'Tools', items: ['Git', 'Linux', 'Docker', 'PostgreSQL', 'MongoDB', 'Firebase', 'TLA+'] },
+  { label: 'Systems/Hardware', items: ['systemd', 'RTL/Verilog', 'FPGA', 'RISC-V Assembly'] },
   
 ]
 
