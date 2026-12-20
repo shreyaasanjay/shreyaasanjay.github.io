@@ -1,10 +1,10 @@
-﻿import ProfileHeadshot from '../assets/profile-headshot.jpg'
+﻿import ProfileHeadshot from '../assets/profile-headshot.png'
 
 import { useEffect, useRef } from 'react'
 import BonassarLabPlot from '../assets/bonassar-lab-plot.png'
 import SoftwarePortfolioPreview from '../assets/software-portfolio-preview.png'
 
-function Scrapbook({ experiences, projects, research, skillGroups, onProjectOpen }) {
+function Scrapbook({ experiences, projects, research, skillGroups, onProjectOpen, activePage }) {
   const homeRef = useRef(null)
 
   useEffect(() => {
@@ -26,29 +26,40 @@ function Scrapbook({ experiences, projects, research, skillGroups, onProjectOpen
   }, [])
 
   return (
-    <article className="scrapbook" aria-label="Shreyaa’s portfolio scrapbook">
+    <article className={`scrapbook scrapbook--${activePage}`} aria-label="Shreyaa’s portfolio scrapbook">
       <section ref={homeRef} className="scrapbook-intro scrapbook-intro--reveal" id="home">
         <div className="scrapbook-intro__copy">
-          <p className="scrapbook-kicker">About Me</p>
-          <h2>About Me</h2>
+          <p className="scrapbook-kicker"></p>
+          <h3>About Me</h3>
           <p>
             Hey! I’m Shreyaa Sanjay, a Cornell University student studying Computer
-            Science and ECE. I enjoy building full stack apps, agentic and applied ai and human centered tech! I also enjoy watching
-            bollywood movies, thrifting and sewing clothes, and photography!
-          </p>
+            Science and ECE. I'm interested in embedded systems, and data transfer and processing, particularly with consumer wearable devices. A lot of my projects are at the intersection of hardware and software and I love exploring how tech interacts with the real world! </p>
         </div>
 
         <figure className="scrapbook-intro__photo">
           <span aria-hidden="true" />
           <img src={ProfileHeadshot} alt="Portrait of Shreyaa" />
-          <figcaption>New Jersey, USA</figcaption>
+          <figcaption>
+            <nav className="intro-social-links" aria-label="Shreyaa's links">
+              <a href="https://github.com/shreyaasanjay" target="_blank" rel="noreferrer" aria-label="GitHub">
+                <svg viewBox="0 0 19 19" aria-hidden="true"><path d="M9.356 1.85C5.05 1.85 1.57 5.356 1.57 9.694a7.84 7.84 0 0 0 5.324 7.44c.387.079.528-.168.528-.376 0-.182-.013-.805-.013-1.454-2.165.467-2.616-.935-2.616-.935-.349-.91-.864-1.143-.864-1.143-.71-.48.051-.48.051-.48.787.051 1.2.805 1.2.805.695 1.194 1.817.857 2.268.649.064-.507.27-.857.49-1.052-1.728-.182-3.545-.857-3.545-3.87 0-.857.31-1.558.8-2.104-.078-.195-.349-1 .077-2.078 0 0 .657-.208 2.14.805a7.5 7.5 0 0 1 1.946-.26c.657 0 1.328.092 1.946.26 1.483-1.013 2.14-.805 2.14-.805.426 1.078.155 1.883.078 2.078.502.546.799 1.247.799 2.104 0 3.013-1.818 3.675-3.558 3.87.284.247.528.714.528 1.454 0 1.052-.012 1.896-.012 2.156 0 .208.142.455.528.377a7.84 7.84 0 0 0 5.324-7.441c.013-4.338-3.48-7.844-7.773-7.844" /></svg>
+              </a>
+              <a href="/resume.pdf" target="_blank" rel="noreferrer" aria-label="Resume">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M6 2.75h8l4 4V21.25H6z" /><path d="M14 2.75v4h4M9 12h6M9 16h6" /></svg>
+              </a>
+              <a href="https://www.linkedin.com/in/shreyaa-sanjay-3166b2275/" target="_blank" rel="noreferrer" aria-label="LinkedIn"><span aria-hidden="true">in</span></a>
+              <a href="mailto:ss4457@cornell.edu" aria-label="Email Shreyaa">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="1.5" /><path d="m4.5 7 7.5 6 7.5-6" /></svg>
+              </a>
+            </nav>
+          </figcaption>
         </figure>
       </section>
 
       <div className="scrapbook-spread">
         <section className="scrapbook-page experience-page" id="experience">
           <header className="section-heading">
-            <span>Chapter 02</span>
+            <span></span>
             <h2>Experience</h2>
           </header>
 
@@ -67,7 +78,7 @@ function Scrapbook({ experiences, projects, research, skillGroups, onProjectOpen
 
         <section className="scrapbook-page projects-page" id="projects">
           <header className="section-heading">
-            <span>Chapter 03</span>
+            <span></span>
             <h2>Software Projects</h2>
           </header>
 
@@ -101,7 +112,7 @@ function Scrapbook({ experiences, projects, research, skillGroups, onProjectOpen
       
       <section className="research-notes" id="research">
         <header className="section-heading">
-          <span>Chapter 04</span>
+          <span></span>
           <h2>Research</h2>
         </header>
 
@@ -136,30 +147,21 @@ function Scrapbook({ experiences, projects, research, skillGroups, onProjectOpen
       </section>
       <section className="skills-strip" id="skills">
         <header className="section-heading">
-          <span>Chapter 05</span>
+          <span></span>
           <h2>Skills</h2>
         </header>
-        <div className="skill-stamps">
+        <div className="skill-list">
           {skillGroups.map((group) => (
-            <article className="skill-stamp" key={group.label}>
-              <span aria-hidden="true">✦</span>
-              <div>
-                <h3>{group.label}</h3>
-                <div className="skill-stamp__items">{group.items.map((item) => <span key={item}>{item}</span>)}</div>
-              </div>
+            <article className="skill-list__group" key={group.label}>
+              <h3>{group.label}</h3>
+              <ul>
+                {group.items.map((item) => <li key={item}>{item}</li>)}
+              </ul>
             </article>
           ))}
         </div>
       </section>
 
-      <section className="contact-postcard" id="contact">
-        <div>
-          <p className="scrapbook-kicker">Contact</p>
-          <h2>Connect with Me!</h2>
-          <p>I’m always happy to talk about projects, research, and new technology!</p>
-        </div>
-        <a href="mailto:ss4457@cornell.edu">ss4457@cornell.edu →</a>
-      </section>
     </article>
   )
 }

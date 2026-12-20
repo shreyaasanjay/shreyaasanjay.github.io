@@ -127,6 +127,7 @@ export const skillGroups = [
   { label: 'Languages', items: ['Python', 'Java', 'JavaScript', 'HTML/CSS', 'Swift'] },
   { label: 'Frameworks', items: ['ROS2','FastAPI', 'React', 'Vite', 'Express.js', 'PyTorch'] },
   { label: 'Tools', items: ['Git', 'GitHub', 'Docker', 'Tailscale', 'Starlink', 'SolidWorks'] },
+  
 ]
 
 
