@@ -230,7 +230,11 @@ function Scrapbook({ experiences, projects, research, skillGroups, onProjectOpen
                 <>
                   <p className="research-publication-note">Click on the picture to view the abstract.</p>
                   <div className="research-publication-previews research-publication-previews--single" aria-label="NASA SEES publication preview">
-                    <a href={item.attachments[0].href} target="_blank" rel="noreferrer">
+                      <a
+                        href="https://www.iomcworld.com/open-access/comparing-air-quality-in-coastal-and-inland-areas-a-case-study-in-long-island-and-albany-ny-and-a-deeper-look-onto-the-e.pdf"
+                        target="_blank"
+                        rel="noreferrer"
+                      >
                       <img src="/research/nasa-sees-air-quality.png" alt="NASA SEES air quality publication preview" />
                     </a>
                   </div>
