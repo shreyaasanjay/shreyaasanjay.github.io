@@ -3,7 +3,7 @@
     company: 'Cornell Electric Vehicles',
     role: 'Software Engineer',
     date: 'November 2025-Present' ,
-    summary: 'I build reliable telemetry systems for Cornell Electric Vehicles, from live sensor streaming to remote networking. My work helps race engineers make faster, data-informed decisions.',
+    summary: 'I build reliable telemetry systems for Cornell Electric Vehicles, from live sensor streaming to remote networking. Last year, I helped build the telemetry system using ROS DDS over Starlink, and this year, I migrated that system over to Zenoh and built the redundant low-power cellular alternative.',
     images: [],
    description: `\u2022 Architected a ROS2 telemetry pipeline over Starlink and Tailscale VPN, achieving 200 Hz sensor streaming and <30 ms end-to-end latency from shared-memory buffers to a live dashboard, informing decisions for 15+ race engineers. Ported entire system over to Zenoh to account for autonomous algorithms and reduce overhead.
 \u2022 Led development of low-power cellular system with SIM7600 LTE modems, QMI, and Linux kernel networking, cutting vehicle power draw by 25% and streaming data at 50 Hz while maintaining remote IP connectivity.
@@ -16,33 +16,43 @@
     company: 'Center for Smart StreetScapes, Rutgers WINLAB',
     role: 'Software Engineering Intern',
     date: 'May 2026-August 2026',
-    summary: 'I built infrastructure for a multi-agent system that answers questions about a live four-camera smart space. The work focused on reliable orchestration, secure execution, and fast responses.',
+    summary: 'Built infrastructure for a multi-agent system that answers questions about a live four-camera smart space. The work focused on reliable agent orchestration and secure code execution in a privacy-based runtime environment called CityOS.',
     images: [],
     description: `\u2022 Built multi-agent system to answer natural-language questions about a live 4-camera smart space
     \u2022 Designed core harness infrastructure for LLM agents to autonomously plan workflows, generate and execute code, and orchestrate tool calls across camera data, reaching 87.8% accuracy on 150+ automated test queries
-    \u2022 Built secure Docker sandbox to execute agent generated code and an intent-classification cache to reuse template agent workflows before deploying the agents, reducing end-to-end runtime from 20 minutes to 20 to 30 seconds ,`},
-  
+    \u2022 Built secure Docker sandbox to execute agent generated code and an intent-classification cache to reuse template agent workflows before deploying the agents, reducing end-to-end runtime from 20 minutes to 20 to 30 seconds 
+    \u2022 Integrated Tracefix (CS3 TLA+ Verification Protocol) to validate 120+ agent workflows, repaired 23 invalid protocols`
+  },
 
  {
-    company: 'CerviCheck',
-    role: 'Software Engineer',
+    company: 'ZealGrit',
+    role: 'Software Developer',
     date: 'April 2026 - Present',
-    summary: 'I help develop clinician-friendly software for a non-invasive device that predicts pre-term birth. My work connects pressure sensing, real-time analysis, and a clearer interface for care teams.',
+    summary: 'Work with Hack4Impact client to build a full-stack mobile app to digitize feminine health education for 1.850+ women in India. Meet with clients on a regular basis and work in with 3 other developers and 3 designers.',
     images: [],
-    description: `\u2022 Core software member of startup building a device to diagnose pre-term birth using an non-invasive pressure probe.
-    \u2022 Extended a Python control GUI to automate pressure sweeps up to -20 kPa, integrating impedance-based contact detection to quantify cervical-tissue stress and strain, deformation, and effective modulus for pre-term birth prediction
-    \u2022 Redesigned GUI for clinician use and collaborate with local Ithaca clinicians. Team was selected for the e-Lab Startup Accelerator`,
-  },
+    description: `\u2022 Engineer ZealGrit’s first digital platform (Express, React Native, Expo, TypeScript) to scale existing 550+ in-person sessions serving 1,850+ women into a mobile app for feminine health education across rural communities in India
+    \u2022 Implemented authenticated REST API endpoints using Express middleware and Firebase Admin SDK to verify tokens and map Firebase UIDs to MongoDB user profiles created when a user first signs in
+    \u2022 Built a validated PATCH endpoint that limits profile edits to display name and English/Hindi language preference,
+preventing clients from overwriting any other account fields stored in MongoDB database`},
 
   
  
+  {
+    company: 'Khanjur R&D',
+    role: 'Medical Device Research Intern',
+    date: 'Add dates',
+    summary: 'Add a short overview of your medical-device research work here.',
+    images: [],
+    technologies: [],
+    description: 'Add the full role description, accomplishments, white paper links, and any images here.',
+  },
 ]
 
 export const projects = [
   {
     id: 'cervicheck',
     title: 'CerviCheck Device',
-    category: 'Software + AI',
+    category: '',
     description: 'Software for GUI and STM32 Pressure Board',
     details: 'A device designed to help predict pre-term birth using cervix deformation.',
     problem: 'Create clinician-friendly software that can interpret pressure-sensor data from the CerviCheck device in real time.',
@@ -56,7 +66,7 @@ export const projects = [
   {
     id: 'ego-memory-ego-exo4d',
     title: 'EgoMemory for Ego-Exo4D',
-    category: 'Multimodal AI',
+    category: '',
     description: 'Episodic-memory retrieval for egocentric video',
     details: 'A multimodal episodic-memory retrieval system for egocentric video that pairs CLIP visual embeddings with aligned transcripts, temporal context, and motion features.',
     problem: 'Enable people to quickly retrieve a specific moment from long first-person videos using more than visual similarity alone.',
@@ -103,6 +113,20 @@ export const projects = [
 
 export const research = [
   {
+    lab: 'Bonassar Research Group',
+    role: 'Undergraduate Researcher',
+    date: 'Current',
+    focus: 'Bioprinting · Control Systems · Research Tools',
+    summary:
+      'I am building a graphical interface for a PID-controlled bioprinting system that relates impedance-based cell concentration measurements to stepper motor and extrusion-rate data. The tool connects to the Raspberry Pi, starts device scripts, visualizes data live, and exports CSV files for further analysis.',
+    attachments: [
+      {
+        label: '',
+        href: 'https://bonassar.research.engineering.cornell.edu/',
+      },
+    ],
+  },
+  {
     lab: 'Stonybrook University Biopolymer Lab Research Scholar',
     role: 'Garcia Summer Program (10% Acceptance Rate)',
     date: 'May 2025 â€“ August 2025',
@@ -112,10 +136,10 @@ export const research = [
 \u2022  Ran DISC and histogram analysis on in-vivo mice to measure wound healing progress of collagen-fibrin graf 30 ms latency reading from a shared memory buffer and writing to a live subscriber database.
 \u2022 Developing a bio-printed collagen blood vessel on cross-linked F-127 substrate for tissue implantation.`,
     attachments: [
-      { label: 'Paper 1', href: 'https://www.mrs.org/meetings-events/annual-meetings/archive/meeting/presentations/view/2024-fall-meeting/2024-fall-meeting-4181033' },
-      { label: 'Paper 2', href: 'https://www.mrs.org/meetings-events/annual-meetings/archive/meeting/presentations/view/2024-fall-meeting/2024-fall-meeting-4181395' },
-      { label: 'Paper 3', href: 'https://www.mrs.org/meetings-events/annual-meetings/archive/meeting/presentations/view/2024-fall-meeting/2024-fall-meeting-4181491' },
-      { label: 'Paper 4', href: 'https://www.mrs.org/meetings-events/annual-meetings/archive/meeting/presentations/view/2024-fall-meeting/2024-fall-meeting-4181026' },
+      { label: '', href: 'https://www.mrs.org/meetings-events/annual-meetings/archive/meeting/presentations/view/2024-fall-meeting/2024-fall-meeting-4181033' },
+      { label: '', href: 'https://www.mrs.org/meetings-events/annual-meetings/archive/meeting/presentations/view/2024-fall-meeting/2024-fall-meeting-4181395' },
+      { label: '', href: 'https://www.mrs.org/meetings-events/annual-meetings/archive/meeting/presentations/view/2024-fall-meeting/2024-fall-meeting-4181491' },
+      { label: '', href: 'https://www.mrs.org/meetings-events/annual-meetings/archive/meeting/presentations/view/2024-fall-meeting/2024-fall-meeting-4181026' },
     ],
   },
   {
@@ -128,8 +152,8 @@ export const research = [
 \u2022  Developed data graphs using Igor9Pro and ArcGIS mapping from PM 2.5 sensor to predict air quality trends.
 \u2022 Focused on effect of coastal proximity on air quality due to pollutants, air speed, wind color, humidity, etc).`,
     attachments: [
-      { label: 'Abstract', href: '' },
-      { label: 'Presentation', href: '' },
+      { label: '', href: 'https://doi.org/10.35248/2332-2594.22.12(1).1-3' },
+      { label: '', href: '' },
     ],
   },
 ]

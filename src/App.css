@@ -178,39 +178,6 @@ a {
   cursor: default;
 }
 
-.botanical-background,
-.tower-background {
-  position: fixed;
-  z-index: 0;
-  max-width: none;
-  opacity: 0.14;
-  pointer-events: none;
-  user-select: none;
-  mix-blend-mode: multiply;
-}
-
-.botanical-background {
-  bottom: -10vw;
-  left: -7vw;
-  width: min(65vw, 850px);
-  transform: rotate(-5deg);
-}
-
-.botanical-background--top {
-  inset: -15vw -9vw auto auto;
-  width: min(52vw, 700px);
-  opacity: 0.11;
-  transform: rotate(174deg);
-}
-
-.tower-background {
-  bottom: -8vh;
-  left: clamp(1rem, 9vw, 9rem);
-  height: min(78vh, 720px);
-  max-width: 30vw;
-  opacity: 0.1;
-  filter: sepia(18%);
-}
 
 .scrapbook {
   position: relative;
@@ -385,6 +352,12 @@ a {
   font-size: 0.62rem;
 }
 
+.experience-note__role {
+  color: #5f3026;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
 .experience-note h3 {
   margin: 0.25rem 2rem 0.1rem 0;
   font-family: Georgia, 'Times New Roman', serif;
@@ -414,6 +387,77 @@ a {
   text-transform: uppercase;
   cursor: pointer;
 }
+
+.experience-note__papers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0;
+}
+
+.experience-note__papers a {
+  color: #8b392f;
+  font-size: 0.68rem;
+  line-height: 1.35;
+  text-decoration: underline;
+  text-underline-offset: 0.22rem;
+}
+
+.experience-note__role-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.6rem;
+}
+
+.experience-note__role-row .experience-note__role {
+  margin: 0;
+}
+
+.experience-note__heading,
+.project-polaroid__heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.6rem;
+}
+
+.experience-note__heading h3,
+.project-polaroid .project-polaroid__heading strong {
+  margin: 0;
+}
+
+.technology-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.technology-badges__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #625548;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.technology-badges__item i {
+  width: 0.62rem;
+  height: 0.62rem;
+  border-radius: 50%;
+  background: #9f3d2e;
+}
+
+.technology-badges__item:nth-child(4n + 2) i { background: #667d8b; }
+.technology-badges__item:nth-child(4n + 3) i { background: #829078; }
+.technology-badges__item:nth-child(4n) i { background: #a87832; }
 
 .experience-modal__details {
   white-space: pre-line;
@@ -745,21 +789,12 @@ a {
 }
 
 @media (max-width: 900px) {
-  .camera-hero {
-    min-height: auto;
-  }
-
+ 
   .portfolio-stage {
     width: min(96vw, 760px);
     grid-template-columns: 1fr;
   }
 
-  .camera-manual {
-    width: min(100%, 34rem);
-    justify-self: center;
-    margin-top: 4rem;
-    transform: none;
-  }
 
   .scrapbook {
     background: #f7eedf;
@@ -773,18 +808,6 @@ a {
     margin-top: 4rem;
   }
 
-  .botanical-background {
-    left: -28vw;
-    width: 110vw;
-    opacity: 0.1;
-  }
-
-  .tower-background {
-    left: -8vw;
-    height: 60vh;
-    max-width: 52vw;
-    opacity: 0.07;
-  }
 }
 
 @media (max-width: 640px) {
@@ -820,19 +843,6 @@ a {
     font-size: 0.75rem;
   }
 
-  .camera-hero {
-    padding: 1.5rem 0.45rem 4rem;
-  }
-
-  .camera__power {
-    min-width: 23px;
-  }
-
-  .camera-controls__button,
-  .camera__capture {
-    min-width: 17px;
-  }
-
   .viewfinder__cta {
     padding: 0.38rem 0.5rem;
   }
@@ -841,13 +851,7 @@ a {
     width: 5%;
   }
 
-  .developing-photo--visible {
-    transform: translate(-50%, 12%) rotate(-1.5deg);
-  }
-
-  .camera-manual {
-    margin-top: 3rem;
-  }
+  
 
   .scrapbook {
     width: calc(100% - 1rem);
@@ -900,404 +904,12 @@ a {
     scroll-behavior: auto;
   }
 
-  .camera__shutter {
-    display: none;
-  }
 
-  .camera__capture {
-    animation: none;
-  }
-
-  .developing-photo,
-  .project-polaroid {
-    transition: none;
-  }
 }
 
-/* Camera field-guide card */
-.camera-manual {
-  isolation: isolate;
-  overflow: hidden;
-  padding: 1.6rem 1.4rem 1.35rem;
-  border: 1px solid rgb(108 69 42 / 24%);
-  background:
-    repeating-linear-gradient(0deg, transparent 0 23px, rgb(121 91 61 / 5%) 24px),
-    #fff9ec;
-  box-shadow:
-    0 1.4rem 2.5rem rgb(92 57 27 / 17%),
-    inset 0 0 0 0.28rem rgb(255 255 255 / 42%);
-}
 
-.camera-manual::before {
-  z-index: 3;
-  width: 4.9rem;
-  background: rgb(202 174 133 / 72%);
-}
 
-.camera-manual__header,
-.camera-manual__legend,
-.camera-manual__note {
-  position: relative;
-  z-index: 2;
-}
 
-.camera-manual__header {
-  padding-bottom: 1rem;
-  border-bottom: 1px solid #611e0f;
-}
-
-.camera-manual__kicker {
-  margin-bottom: 0.45rem;
-  color: #3f1009;
-  font-size: 20rem;
-  font-weight: 100;
-  letter-spacing: 0.13em;
-}
-
-.camera-manual h2 {
-  margin: 0;
-  color: #37291f;
-  font-size: clamp(1.80rem, 2.5vw, 2rem);
-  font-weight: 5000;
-  letter-spacing: -0.02em;
-}
-
-.camera-manual__intro {
-  margin: 0.55rem 0 0;
-  color: #74614f;
-  font-family: Georgia, 'Times New Roman', serif;
-  font-size: 0.75rem;
-  font-style: italic;
-  line-height: 1.4;
-}
-
-.camera-manual__steps {
-  gap: 0;
-  margin-top: 0.55rem;
-}
-
-.camera-manual__steps li {
-  grid-template-columns: 2rem 1fr;
-  gap: 0.7rem;
-  padding: 0.72rem 0;
-  border-bottom: 1px dashed rgb(93 61 34 / 20%);
-  font-size: 0.78rem;
-}
-
-.camera-manual__steps li:last-child {
-  border-bottom: 0;
-}
-
-.camera-manual__steps .camera-manual__icon {
-  width: 2.9rem;
-  aspect-ratio: 1;
-  display: grid;
-  place-items: center;
-  border: 1px solid #9f3d2e;
-  border-radius: 50%;
-  color: #9f3d2e;
-  font-family: Georgia, 'Times New Roman', serif;
-  font-size: 0.76rem;
-  line-height: 1;
-}
-
-.camera-manual__steps strong {
-  display: block;
-  margin-bottom: 0.15rem;
-  color: #3e3026;
-  font-family: var(--mono);
-  font-size: 0.85rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.camera-manual__steps p {
-  margin: 0;
-  color: #695849;
-  font-size: 0.72rem;
-  line-height: 1.35;
-}
-
-.camera-manual__legend {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.4rem 0.65rem;
-  margin-top: 0.75rem;
-  padding: 0.7rem;
-  border: 1px solid rgb(159 61 46 / 20%);
-  background: rgb(244 231 207 / 68%);
-}
-
-.camera-manual__legend span {
-  color: #695849;
-  font-family: var(--mono);
-  font-size: 0.57rem;
-}
-
-.camera-manual__legend b {
-  color: #9f3d2e;
-}
-
-.camera-manual__note {
-  margin-top: 0.8rem;
-  padding-top: 0.75rem;
-  color: #805343;
-  font-family: var(--mono);
-  font-size: 0.62rem;
-  letter-spacing: 0.02em;
-}
-
-.camera-manual__botanical {
-  position: absolute;
-  z-index: 1;
-  right: -4.5rem;
-  bottom: -3.5rem;
-  width: 11rem;
-  max-width: none;
-  opacity: 0.11;
-  mix-blend-mode: multiply;
-  pointer-events: none;
-  transform: rotate(-18deg);
-}
-
-@media (max-width: 900px) {
-  .camera-manual {
-    width: min(100%, 30rem);
-  }
-
-  .camera-manual__legend {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-/* Hero scrapbook decals */
-.hero-decals {
-  position: absolute;
-  z-index: 1;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.hero-decal {
-  position: absolute;
-  color: rgb(126 68 49 / 68%);
-  user-select: none;
-}
-
-.hero-decal--note {
-  top: 34%;
-  left: clamp(0.75rem, 3.2vw, 3.75rem);
-  width: clamp(8.5rem, 13vw, 12rem);
-  padding: 2rem 1rem 1.4rem;
-  border: 1px solid rgb(112 80 50 / 12%);
-  background: rgb(255 249 237 / 84%);
-  box-shadow: 0 0.8rem 1.5rem rgb(92 57 27 / 12%);
-  color: rgb(84 67 50 / 84%);
-  font-family: 'Segoe Print', 'Bradley Hand', cursive;
-  font-size: clamp(0.72rem, 1.15vw, 1rem);
-  line-height: 1.65;
-  text-align: center;
-  transform: rotate(-4deg);
-}
-
-.hero-decal__tape {
-  position: absolute;
-  top: -0.55rem;
-  left: 50%;
-  width: 4rem;
-  height: 1.1rem;
-  background: rgb(176 184 138 / 55%);
-  transform: translateX(-50%) rotate(3deg);
-}
-
-.hero-decal__heart {
-  display: block;
-  margin-top: 0.35rem;
-  color: rgb(113 126 81 / 72%);
-  font-size: 1.3rem;
-}
-
-.hero-decal--cornell {
-  top: 13%;
-  left: clamp(1rem, 7vw, 7rem);
-  width: clamp(4.6rem, 7vw, 6.4rem);
-  aspect-ratio: 1;
-  display: grid;
-  place-content: center;
-  border: 2px double rgb(159 61 46 / 68%);
-  border-radius: 50%;
-  color: rgb(159 61 46 / 72%);
-  font-family: var(--mono);
-  text-align: center;
-  text-transform: uppercase;
-  transform: rotate(-11deg);
-}
-
-.hero-decal--cornell::before,
-.hero-decal--cornell::after {
-  content: '';
-  position: absolute;
-  inset: 0.38rem;
-  border: 1px solid currentColor;
-  border-radius: 50%;
-}
-
-.hero-decal--cornell::after {
-  inset: 1.5rem;
-  border-style: dashed;
-}
-
-.hero-decal--cornell span,
-.hero-decal--cornell small {
-  position: relative;
-  z-index: 1;
-  font-size: clamp(0.35rem, 0.58vw, 0.5rem);
-  letter-spacing: 0.08em;
-}
-
-.hero-decal--cornell b {
-  position: relative;
-  z-index: 1;
-  font-family: Georgia, 'Times New Roman', serif;
-  font-size: clamp(1rem, 1.6vw, 1.45rem);
-}
-
-.hero-decal--motto {
-  right: clamp(1rem, 6vw, 6rem);
-  bottom: 12%;
-  width: clamp(5.3rem, 8vw, 7rem);
-  aspect-ratio: 1;
-  display: grid;
-  place-content: center;
-  border: 2px double rgb(103 120 73 / 64%);
-  border-radius: 50%;
-  color: rgb(103 120 73 / 74%);
-  font-family: var(--mono);
-  font-size: clamp(0.4rem, 0.62vw, 0.55rem);
-  letter-spacing: 0.05em;
-  text-align: center;
-  text-transform: uppercase;
-  transform: rotate(8deg);
-}
-
-.hero-decal--motto::before {
-  content: '';
-  position: absolute;
-  inset: 0.38rem;
-  border: 1px dashed currentColor;
-  border-radius: 50%;
-}
-
-.hero-decal--motto > * {
-  position: relative;
-  z-index: 1;
-}
-
-.hero-decal--motto b {
-  margin: 0.15rem;
-  font-size: 0.8rem;
-}
-
-.hero-decal--sparkle-one {
-  top: 17%;
-  right: 19%;
-  color: rgb(181 132 58 / 70%);
-  font-size: 1.2rem;
-  transform: rotate(14deg);
-}
-
-.hero-decal--sparkle-two {
-  top: 48%;
-  right: 2.5%;
-  color: rgb(159 61 46 / 62%);
-  font-size: 1.6rem;
-}
-
-.hero-decal--sparkle-three {
-  bottom: 17%;
-  left: 20%;
-  color: rgb(103 120 73 / 64%);
-  font-size: 1rem;
-}
-
-.hero-decal--dashes {
-  right: 8%;
-  bottom: 32%;
-  color: rgb(159 61 46 / 55%);
-  font-family: var(--mono);
-  font-size: 1rem;
-  letter-spacing: 0.3em;
-  transform: rotate(-24deg);
-}
-
-@media (max-width: 1120px) {
-  .hero-decal--note {
-    opacity: 0.68;
-  }
-
-  .hero-decal--cornell {
-    left: 1rem;
-    opacity: 0.72;
-  }
-}
-
-@media (max-width: 900px) {
-  .hero-decal--note {
-    top: 47%;
-    left: -2rem;
-    opacity: 0.58;
-  }
-
-  .hero-decal--cornell {
-    top: 8%;
-    width: 4.5rem;
-    opacity: 0.58;
-  }
-
-  .hero-decal--motto {
-    right: -0.8rem;
-    bottom: 29%;
-    opacity: 0.58;
-  }
-}
-
-@media (max-width: 640px) {
-  .hero-decal--note {
-    display: none;
-  }
-
-  .hero-decal--cornell {
-    top: 4.5%;
-    left: -0.9rem;
-    width: 3.8rem;
-    opacity: 0.58;
-  }
-
-  .hero-decal--cornell::after {
-    inset: 1.1rem;
-  }
-
-  .hero-decal--motto {
-    right: -1.2rem;
-    bottom: 30%;
-    width: 4.5rem;
-    opacity: 0.44;
-  }
-
-  .hero-decal--sparkle-two,
-  .hero-decal--dashes {
-    display: none;
-  }
-}
-
-.developing-photo__image img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  opacity: 1;
-  mix-blend-mode: normal;
-}
 
 /* Reference-inspired centered hero composition */
 .portfolio-stage {
@@ -1332,52 +944,7 @@ a {
   background: rgb(210 180 137 / 72%);
   transform: rotate(-35deg);
 }
-/**
-.hero-decal--pressed-flower-left,
-.hero-decal--pressed-flower-right {
-  max-width: none;
-  mix-blend-mode: multiply;
-  object-fit: contain;
-  opacity: 0.32;
-}
 
-.hero-decal--pressed-flower-left {
-  bottom: -7%;
-  left: -5%;
-  width: min(34vw, 480px);
-  transform: rotate(-13deg);
-  transform-origin: bottom left;
-}
-   
-.hero-decal--pressed-flower-right {
-  top: 3%;
-  right: -5%;
-  width: min(27vw, 390px);
-  opacity: 0.24;
-  transform: rotate(155deg);
-  transform-origin: center;
-}
-**/
-.hero-decal--tape-left,
-.hero-decal--tape-right {
-  width: 5.2rem;
-  height: 1.25rem;
-  background: rgb(203 177 137 / 58%);
-  box-shadow: inset 0 0 0.15rem rgb(255 255 255 / 30%);
-}
-
-.hero-decal--tape-left {
-  bottom: 19%;
-  left: 9%;
-  transform: rotate(17deg);
-}
-
-.hero-decal--tape-right {
-  top: 20%;
-  right: 8%;
-  background: rgb(178 189 143 / 50%);
-  transform: rotate(-12deg);
-}
 
 @media (max-width: 1180px) {
   .camera-column {
@@ -1401,66 +968,13 @@ a {
     width: min(96vw, 760px);
   }
 
-  .camera-column {
-    width: 100%;
-    margin-inline: auto;
-  }
 
-  .portfolio-stage > .camera-manual {
-    position: relative;
-    right: auto;
-    bottom: auto;
-    width: min(100%, 30rem);
-    margin: 4.5rem auto 0;
-    transform: none;
-  }
-
-  .hero-decal--pressed-flower-left {
-    bottom: 34%;
-    left: -25%;
-    width: 8vw;
-    opacity: 0.2;
-  }
-
-  .hero-decal--pressed-flower-right {
-    top: 1%;
-    right: -28%;
-    width: 6vw;
-    opacity: 0.14;
-  }
-
-  .hero-decal--tape-left {
-    bottom: 34%;
-    left: 4%;
-  }
 }
 
-@media (max-width: 640px) {
-  .hero-decal--pressed-flower-left {
-    bottom: 17%;
-    opacity: 0.15;
-  }
-
-  .hero-decal--tape-left,
-  .hero-decal--tape-right {
-    width: 2.6rem;
-    height: 0.9rem;
-    opacity: 0.55;
-  }
-
-  .hero-decal--tape-right {
-    top: 14%;
-    right: 1%;
-  }
-}
 
 /* Camera and manual scale adjustment */
 @media (min-width: 901px) {
-  .camera-column {
-    width: min(75vw, 950px);
-    margin-inline: auto;
-    transform: translateY(-7vh);
-  }
+ 
 
   .portfolio-stage > .camera-manual {
     right: clamp(1rem, 3vw, 3rem);
@@ -1470,51 +984,11 @@ a {
     padding: 1.2rem 1rem 1rem;
   }
 
-  .camera-manual h2 {
-    font-size: 1.35rem;
-  }
-
-  .camera-manual__intro {
-    font-size: 0.90rem;
-  }
-
-  .camera-manual__steps li {
-    grid-template-columns: 1.65rem 1fr;
-    gap: 0.5rem;
-    padding: 0.52rem 0;
-  }
-
-  .camera-manual__steps .camera-manual__icon {
-    width: 1.55rem;
-    font-size: 0.62rem;
-  }
-
-  .camera-manual__steps strong {
-    font-size: 0.89rem;
-  }
-
-  .camera-manual__steps p {
-    font-size: 0.73rem;
-  }
-
-  .camera-manual__legend {
-    gap: 0.3rem;
-    padding: 0.5rem;
-  }
-
-  .camera-manual__legend span,
-  .camera-manual__note,
-  .camera-manual__kicker {
-    font-size: 0.73rem;
-    font-weight: 700;
-  }
+ 
 }
 
 @media (min-width: 901px) and (max-width: 1180px) {
-  .camera-column {
-    width: min(86vw, 1020px);
-    margin-inline: auto;
-  }
+ 
 
   .portfolio-stage > .camera-manual {
     right: 0;
@@ -1522,403 +996,6 @@ a {
   }
 }
 
-/* Elegant shutter instruction */
-.camera__capture-guide {
-  top: 18%;
-  left: 10.5%;
-  width: clamp(7.8rem, 18%, 11rem);
-  display: grid;
-  gap: 0.18rem;
-  justify-items: center;
-  padding: clamp(0.55rem, 1vw, 0.85rem) clamp(0.6rem, 1.2vw, 1rem);
-  overflow: visible;
-  border: 1px solid rgb(104 72 43 / 18%);
-  border-radius: 0.15rem;
-  background: rgb(255 249 237 / 88%);
-  box-shadow: 0 0.7rem 1.2rem rgb(92 57 27 / 10%);
-  color: #4c3828;
-  text-align: center;
-  mix-blend-mode: normal;
-  filter: none;
-  transform: rotate(-1.5deg);
-}
-
-.camera__capture-guide::before {
-  content: '';
-  position: absolute;
-  top: -0.38rem;
-  left: 50%;
-  width: 2.8rem;
-  height: 0.72rem;
-  background: rgb(203 177 137 / 62%);
-  transform: translateX(-50%) rotate(2deg);
-}
-
-.camera__capture-guide-kicker {
-  color: #3c1610;
-  font-family: var(--mono);
-  font-size: clamp(0.32rem, 0.48vw, 0.46rem);
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
-.camera__capture-guide strong {
-  font-family: Baskerville, 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
-  font-size: clamp(0.66rem, 1.15vw, 1rem);
-  font-style: italic;
-  font-weight: 400;
-  line-height: 1.08;
-}
-
-.camera__capture-guide-arrow {
-  position: absolute;
-  right: 24%;
-  bottom: -2.9rem;
-  color: rgba(244, 241, 240, 0.78);
-  font-family: Baskerville, Georgia, serif;
-  font-size: clamp(1.25rem, 2.2vw, 2rem);
-  line-height: 1;
-  transform: rotate(-8deg);
-}
-
-@media (max-width: 640px) {
-  .camera__capture-guide {
-    top: 2%;
-    left: 12%;
-    width: 7.2rem;
-    padding: 0.45rem 0.5rem;
-  }
-
-  .camera__capture-guide strong {
-    font-size: 0.62rem;
-  }
-
-  .camera__capture-guide-arrow {
-    bottom: -1.45rem;
-    font-size: 1.2rem;
-  }
-}
-
-.camera__capture-guide-arrow {
-  font-size: clamp(1.55rem, 2.65vw, 2.35rem);
-  font-weight: 900;
-  -webkit-text-stroke: 0.45px currentColor;
-  text-shadow:
-    0.035em 0 currentColor,
-    -0.035em 0 currentColor;
-  transform: rotate(-8deg) scaleX(1.12);
-}
-
-@media (max-width: 640px) {
-  .camera__capture-guide-arrow {
-    font-size: 1.45rem;
-  }
-}
-/* Transparent taped flower bridging the camera and manual */
-.camera-flower-decal {
-  position: absolute;
-  z-index: 7;
-  top: 6%;
-  right: 13%;
-  width: min(12vw, 320px);
-  pointer-events: none;
-}
-
-.camera-flower-decal img {
-  position: relative;
-  z-index: 1;
-  display: block;
-  width: 100%;
-  height: auto;
-  opacity: 1;
-  mix-blend-mode: multiply;
-  transform: rotate(155deg);
-  transform-origin: center;
-}
-
-.camera-flower-decal span {
-  position: absolute;
-  z-index: 2;
-  top: 17%;
-  left: 42%;
-  width: 6.4rem;
-  height: 1.25rem;
-  background: rgb(203 177 137 / 82%);
-  box-shadow: inset 0 0 0.15rem rgb(255 255 255 / 35%);
-  transform: translateX(-50%) rotate(-10deg);
-}
-
-@media (max-width: 1180px) {
-  .camera-flower-decal {
-    top: 7%;
-    right: 12%;
-    width: min(26vw, 280px);
-  }
-}
-
-@media (max-width: 900px) {
-  .camera-flower-decal {
-    top: 2%;
-    right: -3%;
-    width: min(42vw, 270px);
-  }
-}
-
-@media (max-width: 640px) {
-  .camera-flower-decal {
-    right: 0;
-    width: 4vw;
-  }
-
-  .camera-flower-decal span {
-    width: 3.8rem;
-    height: 0.9rem;
-  }
-}
-
-/* Strong tactile decal cluster */
-.hero-decal--note {
-  top: 31%;
-  left: clamp(1rem, 3.5vw, 4rem);
-  width: clamp(9.5rem, 14vw, 12.5rem);
-  padding: 2.25rem 1.15rem 1.6rem;
-  border: 0;
-  background: rgb(255 248 232 / 96%);
-  box-shadow:
-    0.25rem 0.65rem 1.2rem rgb(76 47 25 / 18%),
-    inset 0 0 1.5rem rgb(126 88 49 / 7%);
-  color: rgb(74 57 42 / 92%);
-  font-size: clamp(0.82rem, 1.25vw, 1.08rem);
-  opacity: 1;
-  clip-path: polygon(
-    2% 0, 16% 1%, 29% 0, 43% 1%, 57% 0, 72% 1%, 86% 0, 100% 2%,
-    99% 16%, 100% 30%, 99% 45%, 100% 60%, 99% 75%, 100% 90%, 97% 100%,
-    82% 99%, 67% 100%, 51% 99%, 35% 100%, 19% 99%, 2% 100%,
-    1% 84%, 2% 68%, 0 52%, 2% 36%, 0 20%
-  );
-}
-
-.hero-decal__tape {
-  top: -0.3rem;
-  width: 4.4rem;
-  height: 1.35rem;
-  background: rgb(142 145 91 / 76%);
-  box-shadow: inset 0 0 0.18rem rgb(255 255 255 / 24%);
-}
-
-.hero-decal--pressed-flower-left {
-  top: 53%;
-  bottom: auto;
-  left: clamp(2rem, 6.2vw, 6.5rem);
-  z-index: 3;
-  width: clamp(8.5rem, 14vw, 12.5rem);
-  opacity: 0.94;
-  filter: drop-shadow(0.25rem 0.55rem 0.45rem rgb(83 53 28 / 16%));
-  transform: rotate(-7deg);
-  transform-origin: center;
-}
-
-.hero-decal--tape-left {
-  top: 72%;
-  bottom: auto;
-  left: clamp(4.6rem, 9vw, 9.5rem);
-  z-index: 4;
-  width: 4.3rem;
-  height: 1.1rem;
-  background: rgb(200 174 132 / 78%);
-  transform: rotate(17deg);
-}
-
-.hero-decal--ink-speckles {
-  top: 67%;
-  left: clamp(0.8rem, 3vw, 3.2rem);
-  width: 4.5rem;
-  height: 6rem;
-  opacity: 0.72;
-  background:
-    radial-gradient(circle at 18% 12%, #78804d 0 2px, transparent 2.5px),
-    radial-gradient(circle at 50% 24%, #78804d 0 4px, transparent 4.5px),
-    radial-gradient(circle at 26% 46%, #78804d 0 1.5px, transparent 2px),
-    radial-gradient(circle at 66% 58%, #78804d 0 3px, transparent 3.5px),
-    radial-gradient(circle at 38% 76%, #78804d 0 2px, transparent 2.5px),
-    radial-gradient(circle at 78% 88%, #78804d 0 1.5px, transparent 2px);
-  transform: rotate(-12deg);
-}
-
-.hero-decal--motto {
-  right: auto;
-  bottom: 5%;
-  left: clamp(8rem, 14vw, 14rem);
-  border-color: rgb(92 105 61 / 78%);
-  color: rgb(92 105 61 / 82%);
-  opacity: 1;
-  transform: rotate(8deg);
-}
-
-.hero-decal--cornell {
-  border-color: rgb(159 61 46 / 72%);
-  color: rgb(159 61 46 / 78%);
-  opacity: 1;
-}
-
-.hero-decal--sparkle-one,
-.hero-decal--sparkle-two,
-.hero-decal--sparkle-three,
-.hero-decal--dashes {
-  opacity: 0.88;
-}
-
-@media (max-width: 900px) {
-  .hero-decal--note {
-    left: -1rem;
-    opacity: 0.62;
-  }
-
-  .hero-decal--pressed-flower-left {
-    top: 55%;
-    left: -1.5rem;
-    width: 9rem;
-    opacity: 0.68;
-  }
-
-  .hero-decal--ink-speckles {
-    left: 0;
-    opacity: 0.44;
-  }
-
-  .hero-decal--motto {
-    left: 5rem;
-    opacity: 0.62;
-  }
-}
-
-@media (max-width: 640px) {
-  .hero-decal--pressed-flower-left {
-    top: 47%;
-    left: -2.5rem;
-    width: 2rem;
-    opacity: 0.36;
-  }
-
-  .hero-decal--ink-speckles,
-  .hero-decal--motto {
-    display: none;
-  }
-}
-
-/* Move pressed-flower cluster to the upper-right */
-.hero-decal--pressed-flower-left {
-  top: 7%;
-  right: clamp(1.5rem, 4vw, 4.5rem);
-  bottom: auto;
-  left: auto;
-  transform: rotate(10deg);
-}
-
-.hero-decal--tape-left {
-  top: 29%;
-  right: clamp(4.5rem, 8vw, 9rem);
-  bottom: auto;
-  left: auto;
-  transform: rotate(-16deg);
-}
-
-.hero-decal--ink-speckles {
-  top: 17%;
-  right: clamp(0.5rem, 2vw, 2rem);
-  bottom: auto;
-  left: auto;
-  transform: rotate(12deg);
-}
-
-@media (max-width: 900px) {
-  .hero-decal--pressed-flower-left {
-    top: 4%;
-    right: -1.5rem;
-    left: auto;
-  }
-
-  .hero-decal--tape-left {
-    top: 24%;
-    right: 2rem;
-    left: auto;
-  }
-
-  .hero-decal--ink-speckles {
-    top: 14%;
-    right: 0;
-    left: auto;
-  }
-}
-
-@media (max-width: 640px) {
-  .hero-decal--pressed-flower-left {
-    top: 3%;
-    right: -2.2rem;
-    left: auto;
-  }
-
-  .hero-decal--tape-left {
-    top: 18%;
-    right: 0.5rem;
-    left: auto;
-  }
-}
-
-/* Keep the flower cluster clear of the manual */
-.hero-decal--pressed-flower-left {
-  top: 1.5%;
-  right: clamp(1rem, 3vw, 3rem);
-  width: clamp(6.8rem, 10vw, 9rem);
-}
-
-.hero-decal--tape-left {
-  top: 19%;
-  right: clamp(2.8rem, 5.5vw, 6rem);
-}
-
-.hero-decal--ink-speckles {
-  top: 8%;
-  right: 0.25rem;
-}
-
-@media (max-width: 900px) {
-  .hero-decal--pressed-flower-left {
-    top: 1%;
-    right: -1rem;
-    width: 7.5rem;
-  }
-
-  .hero-decal--tape-left {
-    top: 17%;
-    right: 1.4rem;
-  }
-
-  .hero-decal--ink-speckles {
-    top: 7%;
-    right: -0.5rem;
-  }
-}
-
-@media (max-width: 640px) {
-  .hero-decal--pressed-flower-left {
-    top: 0.5%;
-    right: -1.8rem;
-    width: 6rem;
-  }
-
-  .hero-decal--tape-left {
-    top: 13%;
-    right: 0.25rem;
-  }
-}
-
-/* Make only the symbols inside the Camera Manual buttons larger. */
-.camera-manual__steps .camera-manual__icon {
-  font-size: 1.05rem;
-  font-weight: 700;
-}
 
 
 
@@ -2007,6 +1084,26 @@ a {
 
 .intro-social-links svg[fill='none'] {
   fill: none;
+}
+
+.intro-social-links a[aria-label='GitHub'] {
+  color: #24292f;
+}
+
+.intro-social-links a[aria-label='LinkedIn'] {
+  color: #0a66c2;
+}
+
+.intro-social-links a[aria-label='GitHub']:hover,
+.intro-social-links a[aria-label='GitHub']:focus-visible {
+  background: #24292f;
+  color: #fff;
+}
+
+.intro-social-links a[aria-label='LinkedIn']:hover,
+.intro-social-links a[aria-label='LinkedIn']:focus-visible {
+  background: #0a66c2;
+  color: #fff;
 }
 
 .intro-social-links span {
@@ -3980,51 +3077,24 @@ html {
 .contact-postcard::before {
   display: none;
 }
-
-/* Compact the opening introduction without affecting later section headings. */
-.scrapbook-intro {
-  width: min(100%, 760px);
-  grid-template-columns: minmax(0, 1fr) minmax(10rem, 13rem);
-  gap: clamp(1rem, 3vw, 2rem);
-  margin-bottom: clamp(3rem, 6vw, 4.5rem);
-  padding: clamp(1.25rem, 3vw, 2.5rem);
-}
-
-.scrapbook-intro h2 {
-  font-size: clamp(1.7rem, 3.2vw, 3rem);
-}
-
-.scrapbook-intro__copy > p:last-child {
-  margin-top: 0.9rem;
-  font-size: 0.92rem;
-  line-height: 1.55;
-}
-
-.scrapbook-intro__photo {
-  width: min(100%, 13rem);
-  padding: 0.4rem 0.4rem 1.15rem;
-}
-
-.scrapbook-intro__photo figcaption {
-  margin-top: 0.5rem;
-}
-
 .intro-social-links {
   gap: 0.45rem;
 }
 
 .intro-social-links a {
-  width: 1.7rem;
-  height: 1.7rem;
+  width: 2rem;
+  height: 2rem;
+  border-width: 1.5px;
 }
 
 .intro-social-links svg {
-  width: 0.85rem;
-  height: 0.85rem;
+  width: 1.02rem;
+  height: 1.02rem;
 }
 
 .intro-social-links span {
-  font-size: 0.78rem;
+  font-size: 0.9rem;
+  font-weight: 800;
 }
 
 /* Simple page navigation, inspired by a plain editorial portfolio layout. */
@@ -4102,7 +3172,29 @@ html {
 }
 
 .scrapbook--home .scrapbook-intro {
-  margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+  width: min(100%, 730px);
+  grid-template-columns: minmax(0, 1fr) minmax(9.5rem, 11.5rem);
+  gap: clamp(0.85rem, 2vw, 1.5rem);
+  margin-bottom: clamp(1rem, 2vw, 1.75rem);
+  padding: clamp(1.1rem, 2.6vw, 2rem);
+}
+
+.scrapbook--home .scrapbook-intro h3 {
+  font-size: clamp(1.15rem, 2vw, 1.7rem);
+}
+
+.experience-page .section-heading h2,
+.skills-strip .section-heading h2 {
+  font-size: clamp(1.2rem, 2vw, 1.8rem);
+}
+
+.scrapbook--home .scrapbook-intro__copy > p:last-child {
+  font-size: 0.84rem;
+}
+
+.scrapbook--home .scrapbook-intro__photo {
+  width: min(100%, 12rem);
+  padding: 0.25rem 0.25rem 0.9rem;
 }
 
 .scrapbook--home .skills-strip {
@@ -4112,6 +3204,164 @@ html {
 
 .skills-strip .section-heading {
   margin-bottom: 0.9rem;
+}
+
+.scrapbook {
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+}
+
+/* Research reads as a simple editorial page instead of a set of cards. */
+.scrapbook--research {
+  padding-top: clamp(1.25rem, 3vw, 2.5rem);
+}
+
+.scrapbook--research .research-notes {
+  width: min(100%, 900px);
+  margin-top: 0;
+}
+
+.scrapbook--research .research-notes > .section-heading {
+  margin-bottom: 1.25rem;
+}
+
+.scrapbook--research .research-notes__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+}
+
+.scrapbook--research .research-note {
+  min-height: 0;
+  padding: 0 0 2rem;
+  border: 0;
+  border-bottom: 1px solid rgb(93 61 34 / 28%);
+  background: transparent;
+  box-shadow: none;
+  overflow: visible;
+  transform: none;
+}
+
+.scrapbook--research .research-note + .research-note {
+  padding-top: 1.7rem;
+}
+
+.scrapbook--research .research-note::before,
+.scrapbook--research .research-note__index {
+  display: none;
+}
+
+.scrapbook--research .research-note__focus,
+.scrapbook--research .research-note__role,
+.scrapbook--research .research-note__date,
+.scrapbook--research .research-note h3,
+.scrapbook--research .research-note__summary {
+  margin-left: 0;
+}
+
+.scrapbook--research .research-note__focus {
+  margin-bottom: 0.45rem;
+  color: #8b5e3c;
+  font-size: 0.68rem;
+}
+
+.scrapbook--research .research-note h3 {
+  max-width: none;
+  margin-bottom: 0.35rem;
+  font-size: clamp(1.25rem, 2.5vw, 1.65rem);
+}
+
+.scrapbook--research .research-note__role,
+.scrapbook--research .research-note__date {
+  display: inline;
+  margin-right: 0.55rem;
+  font-size: 0.72rem;
+}
+
+.scrapbook--research .research-note__summary {
+  max-width: 48rem;
+  margin-top: 1rem;
+  margin-bottom: 1rem;
+  color: #4f453b;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  white-space: pre-line;
+}
+
+.scrapbook--research .research-note__attachments {
+  gap: 0.65rem;
+}
+
+.scrapbook--research .research-note__attachments span,
+.scrapbook--research .research-note__attachments a {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #8b392f;
+  font-size: 0.72rem;
+  text-decoration: underline;
+  text-underline-offset: 0.2rem;
+}
+
+.research-publication-previews {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+  max-width: 42rem;
+  margin-top: 1.25rem;
+}
+
+.research-publication-previews--single {
+  grid-template-columns: minmax(0, 20rem);
+}
+
+.research-publication-previews a {
+  display: block;
+  overflow: hidden;
+  border: 1px solid rgb(93 61 34 / 22%);
+  background: #fff;
+}
+
+.research-publication-previews a:hover,
+.research-publication-previews a:focus-visible {
+  outline: 2px solid #9f3d2e;
+  outline-offset: 3px;
+}
+
+.research-publication-previews img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 6;
+  object-fit: cover;
+  object-position: top;
+}
+
+.research-publication-note {
+  margin: 1rem 0 0.55rem;
+  color: #5f3026;
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+@media (max-width: 640px) {
+  .research-publication-previews {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Use the clear About Me typeface across the portfolio's reading content. */
+.scrapbook,
+.project-modal__paper {
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+}
+
+.scrapbook h2,
+.scrapbook h3,
+.project-polaroid strong,
+.project-modal h2,
+.project-modal h3,
+.skill-list__group h3 {
+  font-family: inherit;
 }
 
 .scrapbook--projects .scrapbook-spread {

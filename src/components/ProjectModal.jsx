@@ -33,21 +33,7 @@ function ProjectModal({ project, onClose }) {
         <p className="scrapbook-kicker">Project case study</p>
         <h2 id="project-modal-title">{project.title}</h2>
         <p className="project-modal__category">{project.category}</p>
-        <p>{project.details}</p>
-        <div className="project-modal__prompts">
-          <section>
-            <h3>Problem</h3>
-            <p>{project.problem ?? 'Add the user or research problem this project solves.'}</p>
-          </section>
-          <section>
-            <h3>Process</h3>
-            <p>{project.process ?? 'Add the main design and implementation steps.'}</p>
-          </section>
-          <section>
-            <h3>Tools</h3>
-            <p>{project.tools ?? 'Add the languages, frameworks, and tools you used.'}</p>
-          </section>
-        </div>
+        <p className="project-modal__description">{project.details}</p>
       </article>
     </div>
   )
