@@ -3,7 +3,7 @@
     company: 'Cornell Electric Vehicles',
     role: 'Software Engineer',
     date: 'November 2025-Present' ,
-    summary: 'I build reliable telemetry systems for Cornell Electric Vehicles, from live sensor streaming to remote networking. Last year, I helped build the telemetry system using ROS DDS over Starlink, and this year, I migrated that system over to Zenoh and built the redundant low-power cellular alternative.',
+    summary: 'Built reliable telemetry systems for Cornell Electric Vehicles, from live sensor streaming to remote networking. Last year, I helped build the telemetry system using ROS DDS over Starlink, and this year, I migrated that system over to Zenoh and built the redundant low-power cellular alternative.',
     images: [],
    description: `\u2022 Architected a ROS2 telemetry pipeline over Starlink and Tailscale VPN, achieving 200 Hz sensor streaming and <30 ms end-to-end latency from shared-memory buffers to a live dashboard, informing decisions for 15+ race engineers. Ported entire system over to Zenoh to account for autonomous algorithms and reduce overhead.
 \u2022 Led development of low-power cellular system with SIM7600 LTE modems, QMI, and Linux kernel networking, cutting vehicle power draw by 25% and streaming data at 50 Hz while maintaining remote IP connectivity.
@@ -16,7 +16,7 @@
     company: 'Center for Smart StreetScapes, Rutgers WINLAB',
     role: 'Software Engineering Intern',
     date: 'May 2026-August 2026',
-    summary: 'Built infrastructure for a multi-agent system (OpenRouter) that answers questions about a live four-camera smart space. The work focused on reliable agent orchestration and secure code execution in a privacy-based runtime environment called CityOS.',
+    summary: 'Built infrastructure for a multi-agent system (OpenRouter) that answers questions about a live four-camera smart space. My work focused on reliable agent orchestration and secure code execution in a privacy-based runtime environment called CityOS.',
     images: [],
     description: `\u2022 Built multi-agent system to answer natural-language questions about a live 4-camera smart space
     \u2022 Designed core harness infrastructure for LLM agents to autonomously plan workflows, generate and execute code, and orchestrate tool calls across camera data, reaching 87.8% accuracy on 150+ automated test queries
@@ -28,7 +28,7 @@
     company: 'ZealGrit',
     role: 'Software Developer',
     date: 'April 2026 - Present',
-    summary: 'Work with Hack4Impact client to build a full-stack mobile app to digitize feminine health education for 1.850+ women in India. Meet with clients on a regular basis and work in with 3 other developers and 3 designers.',
+    summary: 'Work with Hack4Impact client to build a full-stack mobile app to digitize feminine health education for 1.850+ women in India. I receive feedback from the clients on a regular basis and work with 3 other developers and 3 designers.',
     images: [],
     description: `\u2022 Engineer ZealGrit’s first digital platform (Express, React Native, Expo, TypeScript) to scale existing 550+ in-person sessions serving 1,850+ women into a mobile app for feminine health education across rural communities in India
     \u2022 Implemented authenticated REST API endpoints using Express middleware and Firebase Admin SDK to verify tokens and map Firebase UIDs to MongoDB user profiles created when a user first signs in

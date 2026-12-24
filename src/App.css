@@ -348,7 +348,7 @@ a {
 .experience-note__date,
 .experience-note__role {
   color: #8b5e3c;
-  font-family: var(--mono);
+  font-family: inherit;
   font-size: 0.68rem;
 }
 
@@ -359,7 +359,7 @@ a {
 .experience-note__role {
   color: #5f3026;
   font-size: 0.84rem;
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .experience-note h3 {
@@ -382,7 +382,7 @@ a {
   border: 0;
   background: transparent;
   color: #9f3d2e;
-  font-family: var(--mono);
+  font-family: inherit;
   font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.06em;
@@ -429,6 +429,11 @@ a {
 .experience-note__heading h3,
 .project-polaroid .project-polaroid__heading strong {
   margin: 0;
+}
+
+/* Experience cards use one typeface throughout. */
+.experience-note .technology-badges__item {
+  font-family: inherit;
 }
 
 .technology-badges {
