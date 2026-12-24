@@ -16,7 +16,7 @@
     company: 'Center for Smart StreetScapes, Rutgers WINLAB',
     role: 'Software Engineering Intern',
     date: 'May 2026-August 2026',
-    summary: 'Built infrastructure for a multi-agent system that answers questions about a live four-camera smart space. The work focused on reliable agent orchestration and secure code execution in a privacy-based runtime environment called CityOS.',
+    summary: 'Built infrastructure for a multi-agent system (OpenRouter) that answers questions about a live four-camera smart space. The work focused on reliable agent orchestration and secure code execution in a privacy-based runtime environment called CityOS.',
     images: [],
     description: `\u2022 Built multi-agent system to answer natural-language questions about a live 4-camera smart space
     \u2022 Designed core harness infrastructure for LLM agents to autonomously plan workflows, generate and execute code, and orchestrate tool calls across camera data, reaching 87.8% accuracy on 150+ automated test queries
@@ -39,12 +39,15 @@ preventing clients from overwriting any other account fields stored in MongoDB d
  
   {
     company: 'Khanjur R&D',
-    role: 'Medical Device Research Intern',
-    date: 'Add dates',
-    summary: 'Add a short overview of your medical-device research work here.',
+    role: 'Medical Device Engineering Intern',
+    date: 'September 2023 - December 2025',
+    summary: 'Worked on designing Shape Memory Alloy (SMA) heart stents and prosthetics using Autodesk Fusion 360. Published white papers on the biocompatibility and degradability of SMAs',
     images: [],
     technologies: [],
-    description: 'Add the full role description, accomplishments, white paper links, and any images here.',
+    description: `\u2022 Published 2 white papers; 1 on integrating Shape Memory Alloys as a prosthetic for the Chordae Tendineae (heartstrings) through the antagonistic method of actuation and geometric orientation of the alloy and 2. Industrial biocompatibility of materials. 
+    \u2022  Worked with a team of 6 undergraduates/masters students to write an NIH grant for non-invasive add-on sensors measuring blood pressure post surgery.
+    \u2022 Created Shape Memory Alloy lab for ~100 students across 4 grade levels at JHU Applied Physics Labratory, and an Earth Day Lab for ~100 Maryland high school students across 4 grade levels. 
+`,
   },
 ]
 
@@ -52,61 +55,58 @@ export const projects = [
   {
     id: 'cervicheck',
     title: 'CerviCheck Device',
+    github: 'https://github.com/gz266/Cervicheck',
     category: '',
-    description: 'Software for GUI and STM32 Pressure Board',
+    description: 'Build live visualizations for a pre-term birth diagnosis device',
     details: 'A device designed to help predict pre-term birth using cervix deformation.',
-    problem: 'Create clinician-friendly software that can interpret pressure-sensor data from the CerviCheck device in real time.',
-    process: `• Built the GUI for clinicians.
-• Connected the STM32 pressure board.
-• Implemented live pressure plotting.
-• Packaged the application for clinician use.`,
-    tools: 'Python · STM32 · Pressure sensors · GUI development',
+    tools: 'Python · STM32',
+    image: '/projects/cervicheck.png',
     accent: 'ochre',
   },
   {
     id: 'ego-memory-ego-exo4d',
-    title: 'EgoMemory for Ego-Exo4D',
+    title: 'EgoMemory for Meta Ego-Exo4D',
+    github: 'https://github.com/shreyaasanjay/Ego-Memory',
     category: '',
-    description: 'Episodic-memory retrieval for egocentric video',
+    description: 'Memory retreival system for ego-centric videos (personal extension of my summer internship)',
     details: 'A multimodal episodic-memory retrieval system for egocentric video that pairs CLIP visual embeddings with aligned transcripts, temporal context, and motion features.',
-    problem: 'Enable people to quickly retrieve a specific moment from long first-person videos using more than visual similarity alone.',
-    process: `• Built a FAISS retrieval pipeline across CLIP visual embeddings, transcripts, temporal context, and trajectory/motion features.
-• Evaluated 50 manually validated Ego-Exo4D queries; full multimodal retrieval reached 84% Recall@5, compared with 30% for vision-only and 18% for motion-only retrieval.
-• Developed a native desktop interface showing ranked memory windows, modality evidence, synchronized captions, and retrieved video segments.`,
-    tools: 'Python · CLIP · FAISS · Tkinter · Ego-Exo4D',
+    tools: 'Python · CLIP · FAISS',
+    image: '/projects/ego-memory.png.png',
     accent: 'sage',
   },
   {
-    id: 'bonassar-lab-gui',
-    title: 'Bonassar Lab GUI',
-    category: 'Research Tools',
-    description: 'A graphical interface designed to measure live stepper motor rate based on cell density of bioink',
-    details: 'Built a live tracker of the PID controlled system measuring impedance (cell concentration) and extrusion rate of the bioprinter',
-    problem: 'There was no clear way of tracking if the PID controller was changing the motor speed to the degree that it should be and tracking/gaining the data',
-    process: 'First, we connected the PI to the stepper motor and impedance sensor and created scripts to start both from the GUI, then designed the GUI for connection of device and live plotting of the data. Also added a CSV download feature for further analysis.',
-    tools: 'Rasberry PI, C++, Python, pandas, matplotlib',
+    id: 'camelride',
+    title: 'Camelride',
+    github: 'https://github.com/sabrinaz25/CamelRide',
+    category: '',
+    description: 'An OCaml remake of the side-scrolling game Jetpack Joyride.',
+    details: 'Camelride is a remake of the side-scrolling game Jetpack Joyride, built in OCaml.',
+    problem: '',
+    process: '',
+    image: '/projects/camel-ride.png',
+    tools: 'OCaml',
     accent: 'blue',
   },
   {
-    id: 'TeLLMe and Agentic Stack',
-    title: 'TeLLMe Smart Room',
-    category: 'Agentic Stack',
-    description: 'Full stack user interface for real time querying of a 4-camera smart space',
+    id: "NASA L'SPACE NPWEE Proposal",
+    title: "NASA L'SPACE NPWEE Proposal",
+    category: '',
+    description: 'Project Manager for the AI, Robotics, Autonomy team',
     details: 'Describe the research question, the tools you used, and the most interesting result.',
     problem: 'LLM agent workflows can be variable and produce incorrect resuls with no way of determining the exact cause of error',
     process: 'Applied and tuned TraceFIX,a protocol thtat uses TLA+/TLC to verify the agent protcol and ensures that there are no conflicts or deadlocks in the topology.',
-    tools: 'LLM API Keys (OPEN ROUTER), Python, JavaScript',
+    image: '/projects/nasa-npwee.png',
+    tools: '',
     accent: 'red',
   },
   {
-    id: 'software portfolio',
-    title: 'Software Portfolio',
-    category: 'personal website',
-    description: 'Interactive personal portfolio website',
-    details: 'Design interactive camera component and consistently maintain',
-    problem: 'Needed a singular place to display my expereince, projects and research', 
-    process: `First sketched out a basic design and generated a PRD, then started building with camera segment, then portfolio section, and then the interaction to connect the two`,
-    tools: 'React, Vite, HTML, CSS',
+    id: 'tinyrvl-processor',
+    title: 'TinyRV1 Single-Cycle Processor',
+    category: '',
+    description: 'Verilog/RTL synthesized in Quartus and compared on area and timing. I verified all modules with directed, randomized, and X-propagation testbenches',
+    details: 'Verilog/RTL synthesized in Quartus and compared on area and timing. I verified all modules with directed, randomized, and X-propagation testbenches.',
+    tools: 'Verilog/RTL, FPGA',
+    image: '/projects/fpga.png',
     accent: 'sage',
   },]
 
@@ -114,11 +114,14 @@ export const projects = [
 export const research = [
   {
     lab: 'Bonassar Research Group',
-    role: 'Undergraduate Researcher',
-    date: 'Current',
-    focus: 'Bioprinting · Control Systems · Research Tools',
+    role: 'Undergraduate Researcher;',
+    date: 'September 2025 - Present',
+    focus: '',
     summary:
-      'I am building a graphical interface for a PID-controlled bioprinting system that relates impedance-based cell concentration measurements to stepper motor and extrusion-rate data. The tool connects to the Raspberry Pi, starts device scripts, visualizes data live, and exports CSV files for further analysis.',
+      
+       `\u2022'Currently building a graphical interface for a PID-controlled bioprinting system that relates impedance-based cell concentration measurements to stepper motor and extrusion-rate data. The tool connects to the Raspberry Pi, starts device scripts, visualizes data live, and exports CSV files for further analysis.'
+\u2022   Designed a closed-loop PID controller using real time impedance feedback to regulate extrusion for cartilage bioprinting and tuned using the Ziegler-Nicholas method `,
+
     attachments: [
       {
         label: '',
@@ -127,14 +130,14 @@ export const research = [
     ],
   },
   {
-    lab: 'Stonybrook University Biopolymer Lab Research Scholar',
-    role: 'Garcia Summer Program (10% Acceptance Rate)',
-    date: 'May 2025 â€“ August 2025',
-    focus: 'Bioprinting, Cell Assay and Imaging',
+    lab: 'Stonybrook University Biopolymer Lab',
+    role: 'Garcia Summer Program Scholar (10% Acceptance Rate);',
+    date: 'May 2024 - August 2024',
+    focus: '',
     summary:
      `\u2022 Iterated and finalized IOS App for acoustic neuroma detection based on heatmap of muscle Movements measurements.
 \u2022  Ran DISC and histogram analysis on in-vivo mice to measure wound healing progress of collagen-fibrin graf 30 ms latency reading from a shared memory buffer and writing to a live subscriber database.
-\u2022 Developing a bio-printed collagen blood vessel on cross-linked F-127 substrate for tissue implantation.`,
+\u2022 Developed a bio-printed collagen blood vessel on cross-linked F-127 substrate for tissue implantation.`,
     attachments: [
       { label: '', href: 'https://www.mrs.org/meetings-events/annual-meetings/archive/meeting/presentations/view/2024-fall-meeting/2024-fall-meeting-4181033' },
       { label: '', href: 'https://www.mrs.org/meetings-events/annual-meetings/archive/meeting/presentations/view/2024-fall-meeting/2024-fall-meeting-4181395' },
@@ -144,9 +147,9 @@ export const research = [
   },
   {
     lab: 'NASA SEES Air Quality Initiative Team',
-    role: 'Research Student ',
-    date: 'May 2024- August 2024',
-    focus: 'Data Science Â· Visualization',
+    role: 'Research Intern (20% Acceptance Rate);',
+    date: 'May 2023- August 2023',
+    focus: '',
     summary:
        `\u2022 Selected as 1 of 100 interns conducting satellite and data science research under Dr. Yitong Jiang at UT Austin.
 \u2022  Developed data graphs using Igor9Pro and ArcGIS mapping from PM 2.5 sensor to predict air quality trends.

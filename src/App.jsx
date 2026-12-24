@@ -30,7 +30,7 @@ function App() {
           <a className="portfolio-toolbar__title" href="#home">
             <img className="portfolio-toolbar__logo" src="/logo.avif" alt="" />
             <span className="portfolio-toolbar__name">Shreyaa Sanjay</span>
-            <span className="portfolio-toolbar__decoration" aria-hidden="true">✿ · ✿ · ✿ · ✿ · ✿</span>
+            <span className="portfolio-toolbar__decoration" aria-hidden="true"> ✿ · ✿ · ✿ · ✿ · ✿ · ✿ · ✿ · ✿ · ✿</span>
           </a>
         </div>
         <nav className="portfolio-toolbar__pages" aria-label="Portfolio pages">

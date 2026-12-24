@@ -292,7 +292,7 @@ a {
   margin-top: 0.35rem;
   padding-bottom: 0.35rem;
   border-bottom: 2px solid #aa493a;
-  font-size: clamp(1.45rem, 2.6vw, 2.2rem);
+  font-size: clamp(1.3rem, 2.3vw, 2rem);
 }
 
 .experience-timeline {
@@ -349,25 +349,29 @@ a {
 .experience-note__role {
   color: #8b5e3c;
   font-family: var(--mono);
-  font-size: 0.62rem;
+  font-size: 0.68rem;
+}
+
+.experience-note__date {
+  font-weight: 700;
 }
 
 .experience-note__role {
   color: #5f3026;
-  font-size: 0.78rem;
+  font-size: 0.84rem;
   font-weight: 800;
 }
 
 .experience-note h3 {
   margin: 0.25rem 2rem 0.1rem 0;
   font-family: Georgia, 'Times New Roman', serif;
-  font-size: 1.12rem;
+  font-size: 1.2rem;
 }
 
 .experience-note p:last-of-type {
   margin-bottom: 0;
   color: #625548;
-  font-size: 0.78rem;
+  font-size: 0.85rem;
   line-height: 1.4;
   white-space: pre-line;
 }
@@ -379,7 +383,7 @@ a {
   background: transparent;
   color: #9f3d2e;
   font-family: var(--mono);
-  font-size: 0.62rem;
+  font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.06em;
   text-decoration: underline;
@@ -397,7 +401,7 @@ a {
 
 .experience-note__papers a {
   color: #8b392f;
-  font-size: 0.68rem;
+  font-size: 0.88rem;
   line-height: 1.35;
   text-decoration: underline;
   text-underline-offset: 0.22rem;
@@ -504,7 +508,7 @@ a {
 }
 
 .project-polaroid:hover,
-.project-polaroid:focus-visible {
+.project-polaroid:has(.project-polaroid__open:focus-visible) {
   z-index: 2;
   outline: 2px solid #a64738;
   outline-offset: 3px;
@@ -558,8 +562,63 @@ a {
   line-height: 1.45;
 }
 
+.project-polaroid__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  width: 100%;
+  margin-top: auto;
+  padding-top: 0.75rem;
+}
+
+.project-polaroid__open {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.project-polaroid__open:focus-visible {
+  outline: none;
+}
+
+/* Stretch the button over the card so clicking anywhere opens the project. */
+.project-polaroid__open::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.project-polaroid__github {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  color: #382a21;
+}
+
+.project-polaroid__github svg {
+  width: 1.4rem;
+  height: 1.4rem;
+  fill: currentColor;
+}
+
+a.project-polaroid__github:hover,
+a.project-polaroid__github:focus-visible {
+  color: #9f3d2e;
+}
+
+.project-polaroid__github--pending {
+  opacity: 0.35;
+  pointer-events: none;
+}
+
 .project-polaroid em {
-  margin-top: 0.75rem;
   color: #994235;
   font-family: var(--mono);
   font-size: 0.58rem;
@@ -3166,30 +3225,36 @@ html {
   display: none;
 }
 
+/* Experience cards and Skills share the full content width on Home; About Me hugs its content. */
 .scrapbook--home .scrapbook-spread {
-  grid-template-columns: minmax(0, 760px);
-  justify-content: center;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* Shift the timeline so its line sits in the gutter and the cards align with the Skills card. */
+@media (min-width: 641px) {
+  .scrapbook--home .experience-timeline {
+    margin-left: -1.1rem;
+  }
 }
 
 .scrapbook--home .scrapbook-intro {
-  width: min(100%, 730px);
-  grid-template-columns: minmax(0, 1fr) minmax(9.5rem, 11.5rem);
+  width: fit-content;
+  max-width: 100%;
+  grid-template-columns: minmax(0, 42rem) minmax(9.5rem, 11.5rem);
   gap: clamp(0.85rem, 2vw, 1.5rem);
   margin-bottom: clamp(1rem, 2vw, 1.75rem);
   padding: clamp(1.1rem, 2.6vw, 2rem);
 }
 
 .scrapbook--home .scrapbook-intro h3 {
-  font-size: clamp(1.15rem, 2vw, 1.7rem);
+  font-size: clamp(1.15rem, 1.8vw, 1.5rem);
 }
 
-.experience-page .section-heading h2,
-.skills-strip .section-heading h2 {
-  font-size: clamp(1.2rem, 2vw, 1.8rem);
-}
 
 .scrapbook--home .scrapbook-intro__copy > p:last-child {
-  font-size: 0.84rem;
+  color: #3d3027;
+  font-size: 0.94rem;
+  line-height: 1.6;
 }
 
 .scrapbook--home .scrapbook-intro__photo {
@@ -3398,7 +3463,7 @@ html {
   margin: 0;
   color: #382a21;
   font-family: Georgia, 'Times New Roman', serif;
-  font-size: 0.88rem;
+  font-size: 1.02rem;
   font-weight: 500;
 }
 
@@ -3413,8 +3478,8 @@ html {
 
 .skill-list__group li {
   color: #675747;
-  font-size: 0.72rem;
-  line-height: 1.25;
+  font-size: 0.88rem;
+  line-height: 1.35;
 }
 
 .skill-list__group li::before {
@@ -3461,3 +3526,35 @@ html {
   }
 }
 
+.scrapbook--projects .project-polaroid {
+  width: 100%;
+  min-width: 0;
+  padding: 1rem;
+}
+
+.scrapbook--projects .project-polaroid h3 {
+  font-size: 1.05rem;
+}
+
+.scrapbook--projects .project-polaroid p {
+  font-size: 0.85rem;
+}
+
+@media (min-width: 900px) {
+  .scrapbook--projects :has(> .project-polaroid) {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+}
+.scrapbook--research .research-note__role {
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.scrapbook--research .research-note__date {
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+}
