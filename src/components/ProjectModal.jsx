@@ -30,7 +30,6 @@ function ProjectModal({ project, onClose }) {
         >
           ×
         </button>
-        <p className="scrapbook-kicker">Project case study</p>
         <h2 id="project-modal-title">{project.title}</h2>
         <p className="project-modal__category">{project.category}</p>
         <p className="project-modal__description">{project.details}</p>

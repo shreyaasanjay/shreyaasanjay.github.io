@@ -46,7 +46,7 @@ preventing clients from overwriting any other account fields stored in MongoDB d
     technologies: [],
     description: `\u2022 Published 2 white papers; 1 on integrating Shape Memory Alloys as a prosthetic for the Chordae Tendineae (heartstrings) through the antagonistic method of actuation and geometric orientation of the alloy and 2. Industrial biocompatibility of materials. 
     \u2022  Worked with a team of 6 undergraduates/masters students to write an NIH grant for non-invasive add-on sensors measuring blood pressure post surgery.
-    \u2022 Created Shape Memory Alloy lab for ~100 students across 4 grade levels at JHU Applied Physics Labratory, and an Earth Day Lab for ~100 Maryland high school students across 4 grade levels. 
+    \u2022 Created Shape Memory Alloy lab for ~100 students across 4 grade levels at JHU Applied Physics Laboratory, and an Earth Day Lab for ~100 Maryland high school students across 4 grade levels. 
 `,
   },
 ]
@@ -58,7 +58,7 @@ export const projects = [
     github: 'https://github.com/gz266/Cervicheck',
     category: '',
     description: 'Build live visualizations for a pre-term birth diagnosis device',
-    details: 'A device designed to help predict pre-term birth using cervix deformation.',
+    details: 'Extended a Python control GUI to automate pressure sweeps up to -20 kPa, integrating impedance-based contact detection to quantify cervical-tissue stress and strain, deformation, and effective modulus for pre-term birth prediction. Built live visualization and curve fitting, benchmark tests achieved 95% accuracy in detecting differences in gel thickness. ',
     tools: 'Python · STM32',
     image: '/projects/cervicheck.png',
     accent: 'ochre',
@@ -68,18 +68,19 @@ export const projects = [
     title: 'EgoMemory for Meta Ego-Exo4D',
     github: 'https://github.com/shreyaasanjay/Ego-Memory',
     category: '',
-    description: 'Memory retreival system for ego-centric videos (personal extension of my summer internship)',
-    details: 'A multimodal episodic-memory retrieval system for egocentric video that pairs CLIP visual embeddings with aligned transcripts, temporal context, and motion features.',
+    description: 'Memory retrieval system for ego-centric videos (personal extension of my summer internship)',
+    details: "Built a multimodal episodic-memory retrieval system for egocentric video, storing metadata in PostgreSQL and embedding visual frames (CLIP), transcripts, and motion trajectories into a shared vector space for similarity search via FAISS. Conducted a modality experiment across 50 validated queries to evaluate retrieval performance across different input types. Multimodal retrieval achieved 84% Recall@5 versus 30% (vision-only) and 18% (motion-only), quantifying language and motion’s contribution to accurate memory retrieval",
+    
     tools: 'Python · CLIP · FAISS',
     image: '/projects/ego-memory.png.png',
     accent: 'sage',
   },
   {
     id: 'camelride',
-    title: 'Camelride',
+    title: 'CamelRide',
     github: 'https://github.com/sabrinaz25/CamelRide',
     category: '',
-    description: 'An OCaml remake of the side-scrolling game Jetpack Joyride.',
+    description: 'An OCaml remake of the popular side-scroller game Jetpack Joyride.',
     details: 'Camelride is a remake of the side-scrolling game Jetpack Joyride, built in OCaml.',
     problem: '',
     process: '',
@@ -92,9 +93,7 @@ export const projects = [
     title: "NASA L'SPACE NPWEE Proposal",
     category: '',
     description: 'Project Manager for the AI, Robotics, Autonomy team',
-    details: 'Describe the research question, the tools you used, and the most interesting result.',
-    problem: 'LLM agent workflows can be variable and produce incorrect resuls with no way of determining the exact cause of error',
-    process: 'Applied and tuned TraceFIX,a protocol thtat uses TLA+/TLC to verify the agent protcol and ensures that there are no conflicts or deadlocks in the topology.',
+    details: "Wrote a research proposal as part of the Fall 2025 NASA L'SPACE program. Currently, creating training data for autonomous systems is time-consuming and resource-intensive, and GenAI can instead rapidly create synthetic training data that autonomous or manned robotic systems can use. We proposed an end-to-end AI model for the synthetic training data creation, visualization tools for this data, and a human-in-the-loop assessment systems for quality assurance.",
     image: '/projects/nasa-npwee.png',
     tools: '',
     accent: 'red',
@@ -103,7 +102,7 @@ export const projects = [
     id: 'tinyrvl-processor',
     title: 'TinyRV1 Single-Cycle Processor',
     category: '',
-    description: 'Verilog/RTL synthesized in Quartus and compared on area and timing. I verified all modules with directed, randomized, and X-propagation testbenches',
+    description: 'Designed Data path and Control unit and an Accumulate Accelerater using the TinyRV1 ISA (Subset of RISC-V)',
     details: 'Verilog/RTL synthesized in Quartus and compared on area and timing. I verified all modules with directed, randomized, and X-propagation testbenches.',
     tools: 'Verilog/RTL, FPGA',
     image: '/projects/fpga.png',
@@ -119,7 +118,7 @@ export const research = [
     focus: '',
     summary:
       
-       `\u2022'Currently building a graphical interface for a PID-controlled bioprinting system that relates impedance-based cell concentration measurements to stepper motor and extrusion-rate data. The tool connects to the Raspberry Pi, starts device scripts, visualizes data live, and exports CSV files for further analysis.'
+       `\u2022 Currently building a graphical interface for a PID-controlled bioprinting system that uses a patented SmartSyringe to measure the impedance of the cells stepper motor and extrusion-rate data. The tool connects to the Raspberry Pi, starts device scripts, visualizes data live, and exports CSV files for further analysis.
 \u2022   Designed a closed-loop PID controller using real time impedance feedback to regulate extrusion for cartilage bioprinting and tuned using the Ziegler-Nicholas method `,
 
     attachments: [

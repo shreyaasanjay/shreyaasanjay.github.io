@@ -1,4 +1,5 @@
-﻿import ProfileHeadshot from '../assets/profile-headshot.png'
+﻿import { useEffect, useState } from 'react'
+import ProfileHeadshot from '../assets/profile-headshot.png'
 
 import BonassarLabPlot from '../assets/bonassar-lab-plot.png'
 import SoftwarePortfolioPreview from '../assets/software-portfolio-preview.png'
@@ -55,6 +56,43 @@ function getProjectTechnologies(project) {
   }
 
   return project.tools?.split(/[·,]/).map((tool) => tool.trim()).filter(Boolean)
+}
+
+const email = 'ss4457@cornell.edu'
+
+function EmailCopyLink() {
+  const [copyCount, setCopyCount] = useState(0)
+
+  useEffect(() => {
+    if (!copyCount) return undefined
+    const timer = setTimeout(() => setCopyCount(0), 2000)
+    return () => clearTimeout(timer)
+  }, [copyCount])
+
+  async function copyEmail(event) {
+    event.preventDefault()
+    try {
+      await navigator.clipboard.writeText(email)
+      setCopyCount((count) => count + 1)
+    } catch {
+      // Clipboard unavailable (e.g. blocked or not HTTPS): open an email instead.
+      window.location.href = `mailto:${email}`
+    }
+  }
+
+  return (
+    <>
+      <a href={`mailto:${email}`} onClick={copyEmail} aria-label="Copy Shreyaa's email address" title="Copy email address">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="#EA4335" d="M3 5.4 12 12l9-6.6v13.1h-4V10.4l-5 3.7-5-3.7v8.1H3z" />
+          <path fill="#4285F4" d="M17 10.4 21 7.5v11h-4z" />
+          <path fill="#34A853" d="M3 7.5 7 10.4v8.1H3z" />
+          <path fill="#FBBC04" d="M3 5.4 12 12l9-6.6V3.5L12 10 3 3.5z" />
+        </svg>
+      </a>
+      <span className={`email-copied${copyCount ? ' is-visible' : ''}`} role="status">{copyCount ? 'Email copied!' : ''}</span>
+    </>
+  )
 }
 
 function TechnologyBadges({ technologies }) {
@@ -115,7 +153,7 @@ function Scrapbook({ experiences, projects, research, skillGroups, onProjectOpen
           <h3>About Me</h3>
           <p>
             Hey! I’m Shreyaa Sanjay, a Cornell University student studying Computer
-            Science and ECE. I'm interested in embedded systems, and data transfer and processing, particularly with consumer wearable devices. A lot of my projects are at the intersection of hardware and software and I love exploring how tech interacts with the real world! </p>
+            Science and ECE. I'm interested in embedded systems, and data transfer/processing, particularly with consumer wearable devices. A lot of my research and projects are at the intersection of hardware and software and I love exploring how tech interacts with the real world! </p>
         </div>
 
         <figure className="scrapbook-intro__photo">
@@ -132,14 +170,7 @@ function Scrapbook({ experiences, projects, research, skillGroups, onProjectOpen
               <a href="https://www.linkedin.com/in/shreyaa-sanjay-3166b2275/" target="_blank" rel="noreferrer" aria-label="LinkedIn">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.2 3.5A2.2 2.2 0 1 0 5.2 7.9a2.2 2.2 0 0 0 0-4.4ZM3.25 9.25h3.9v11.25h-3.9zm6.35 0h3.74v1.54h.05c.52-.99 1.8-2.04 3.7-2.04 3.96 0 4.69 2.6 4.69 5.98v5.77h-3.9v-5.11c0-1.22-.02-2.79-1.7-2.79-1.7 0-1.96 1.33-1.96 2.7v5.2h-3.9z" /></svg>
               </a>
-              <a href="mailto:ss4457@cornell.edu" aria-label="Email Shreyaa">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path fill="#EA4335" d="M3 5.4 12 12l9-6.6v13.1h-4V10.4l-5 3.7-5-3.7v8.1H3z" />
-                  <path fill="#4285F4" d="M17 10.4 21 7.5v11h-4z" />
-                  <path fill="#34A853" d="M3 7.5 7 10.4v8.1H3z" />
-                  <path fill="#FBBC04" d="M3 5.4 12 12l9-6.6V3.5L12 10 3 3.5z" />
-                </svg>
-              </a>
+              <EmailCopyLink />
             </nav>
           </figcaption>
         </figure>
