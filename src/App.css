@@ -3154,18 +3154,19 @@ html {
   display: none;
 }
 .intro-social-links {
-  gap: 0.45rem;
+  gap: 0.4rem;
 }
 
 .intro-social-links a {
-  width: 2rem;
-  height: 2rem;
+  width: 2.05rem;
+  height: 2.05rem;
   border-width: 1.5px;
+  border-color: rgb(93 61 34 / 65%);
 }
 
 .intro-social-links svg {
-  width: 1.02rem;
-  height: 1.02rem;
+  width: 1.12rem;
+  height: 1.12rem;
 }
 
 .intro-social-links span {
