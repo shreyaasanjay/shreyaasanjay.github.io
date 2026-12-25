@@ -130,7 +130,7 @@ export const research = [
   },
   {
     lab: 'Stonybrook University Biopolymer Lab',
-    role: 'Garcia Summer Program Scholar (10% Acceptance Rate);',
+    role: 'Garcia Summer Scholars Program (10% Acceptance Rate);',
     date: 'May 2024 - August 2024',
     focus: '',
     summary:
@@ -145,8 +145,8 @@ export const research = [
     ],
   },
   {
-    lab: 'NASA SEES Air Quality Initiative Team',
-    role: 'Research Intern (20% Acceptance Rate);',
+    lab: 'NASA SEES Air Quality Initiative',
+    role: 'Summer Research Internship (20% Acceptance Rate);',
     date: 'May 2023- August 2023',
     focus: '',
     summary:
